@@ -1,0 +1,13 @@
+{
+  "projects": {},
+  "targets": {
+    "deskawps-70537": {
+      "hosting": {
+        "asas": [
+          "deskawps-asas"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

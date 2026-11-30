@@ -1,8 +1,17 @@
 {
-  "firestore": {
-    "rules": "firestore.rules"
-  },
-  "storage": {
-    "rules": "storage.rules"
+  "hosting": {
+    "target": "asas",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      ".git/**",
+      "**/*.py",
+      "**/__pycache__/**",
+      "**/*.bak",
+      "tests/**",
+      "node_modules/**"
+    ],
+    "rewrites": [{ "source": "**", "destination": "/index.html" }]
   }
 }
