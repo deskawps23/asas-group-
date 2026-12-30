@@ -496,7 +496,7 @@ onAuthStateChanged(
   async user => {
 
     if (!user) {
-  alert("DIAGNOSIS: Sesi login tidak terbaca di Dashboard.");
+  console.warn("DIAGNOSIS: Sesi login tidak terbaca di Dashboard.");
   window.location.href = "login.html";
   return;
 }
