@@ -28,9 +28,15 @@ do $$
 declare
   t text;
   share_tables text[] := array['bagi_hasil', 'revenue_share', 'porsi_bagi_hasil'];
-  report_tables text[] := array['nexus_cycle_reports', 'cycle_reports', 'reports', 'hub_admins', 'role_approvals'];
+  report_tables text[] := array[
+    'leadership_profiles',
+    'nexus_cycle_reports',
+    'cycle_reports',
+    'reports',
+    'hub_admins',
+    'role_approvals'
+  ];
 begin
-  -- Terapkan kebijakan ketat khusus tabel bagi hasil (baca hanya SUPER_ADMIN & CFO; tulis hanya SUPER_ADMIN)
   foreach t in array share_tables loop
     if to_regclass('public.' || t) is not null then
       execute format('alter table public.%I enable row level security', t);
@@ -58,7 +64,6 @@ begin
     end if;
   end loop;
 
-  -- Terapkan kendali approval & pengelolaan pada tabel operasional/laporan/admin/approval
   foreach t in array report_tables loop
     if to_regclass('public.' || t) is not null then
       execute format('alter table public.%I enable row level security', t);
