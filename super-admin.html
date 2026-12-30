@@ -344,7 +344,7 @@
             id,
             nama: item.nama || item.customerName || "Pelanggan",
             noHp: normalizePhone(item.noHp || item.phone || item.wa || ""),
-            zona: item.zona || item.area || "Pilot Zona 1",
+            zona: item.zona || item.area || "ASAS Nexus",
             alamat: item.alamat || item.lokasiInfo || item.address || "-",
             layanan: item.layanan || item.service || "Jasa Setrika",
             qty: item.qty || item.jumlah || "-",
@@ -369,7 +369,7 @@
       id: order.id || ("ORD-" + Date.now().toString().slice(-6)),
       nama: order.nama || "Pelanggan",
       noHp: normalizePhone(order.noHp),
-      zona: order.zona || "Pilot Zona 1",
+      zona: order.zona || "ASAS Nexus",
       alamat: order.alamat || "-",
       layanan: order.layanan || "Jasa Setrika",
       qty: order.qty || "-",
@@ -388,7 +388,7 @@
   function buildCustomerWaText(order) {
     return [
       `Halo ${order.nama},`,
-      `Pesanan Facility Service ASAS Group Global (Pilot Zona 1) Anda telah *TERVERIFIKASI* oleh Super Admin (${ADMIN_NAME}).`,
+      `Pesanan Facility Service ASAS Group Global (ASAS Nexus) Anda telah *TERVERIFIKASI* oleh Super Admin (${ADMIN_NAME}).`,
       ``,
       `ID Order: *${order.id}*`,
       `Layanan: ${order.layanan} (${order.qty})`,
@@ -445,7 +445,7 @@
     const noHp = getVal(["#noHp", "#phone", "#wa", 'input[type="tel"]', 'input[name*="hp" i]', 'input[name*="wa" i]']);
     if (!nama && !noHp) return;
 
-    const zona = getVal(["#zona", "#area", 'select[name*="zona" i]', 'select[name*="area" i]']) || "Pilot Zona 1";
+    const zona = getVal(["#zona", "#area", 'select[name*="zona" i]', 'select[name*="area" i]']) || "ASAS Nexus";
     const alamat = getVal(["#alamat", "#lokasiInfo", "#address", 'textarea[name*="alamat" i]', 'input[name*="alamat" i]']) || "-";
     const layanan = getVal(["#layanan", "#service", 'select[name*="layanan" i]', 'select']) || "Jasa Setrika";
     const qty = getVal(["#jumlah", "#qty", 'input[type="number"]']) || "1";
@@ -657,7 +657,7 @@
     }
     bar.innerHTML = `
       <div>
-        <strong>Super Admin:</strong> ${ADMIN_NAME} (${session.user}) &middot; <strong>Pilot Zona 1</strong> &middot; WA: ${ADMIN_WA}
+        <strong>Super Admin:</strong> ${ADMIN_NAME} (${session.user}) &middot; <strong>ASAS Nexus</strong> &middot; WA: ${ADMIN_WA}
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
         <a href="TARGET_ASLI.html" class="asas-btn-customer">Mode Pelanggan</a>
@@ -687,7 +687,7 @@
       gate = document.createElement("div");
       gate.id = "asas-auth-gate";
       gate.innerHTML = `
-        <span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:700;">ASAS GROUP GLOBAL &middot; PILOT ZONA 1</span>
+        <span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:700;">ASAS GROUP GLOBAL &middot; ASAS NEXUS</span>
         <h2>Login Super Admin</h2>
         <p>Masuk sebagai <strong>${ADMIN_NAME}</strong> untuk memantau order <code>MENUNGGU_VERIFIKASI</code> dan mengirim balasan WhatsApp ke pelanggan.</p>
         <form id="asas-login-form" autocomplete="on">
@@ -800,7 +800,7 @@
       boxEl.style.borderColor = "#ef4444";
       boxEl.style.color = "#7f1d1d";
       titleEl.textContent = `🔔 ${pending.length} Pesanan Baru MENUNGGU_VERIFIKASI!`;
-      detailEl.textContent = `Terbaru: ${top.id || "-"} — ${top.nama || "Pelanggan"} (${top.layanan || "Jasa Setrika"}, ${top.zona || "Pilot Zona 1"})`;
+      detailEl.textContent = `Terbaru: ${top.id || "-"} — ${top.nama || "Pelanggan"} (${top.layanan || "Jasa Setrika"}, ${top.zona || "ASAS Nexus"})`;
     } else {
       boxEl.style.background = "#ecfdf5";
       boxEl.style.borderColor = "#10b981";
