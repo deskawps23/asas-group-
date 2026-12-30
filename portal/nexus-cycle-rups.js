@@ -1,4 +1,4 @@
-import { supabase } from "./portal/supabase-client.js";
+import { supabase } from "./supabase-client.js";
 
 const STORAGE_KEY = "asas_nexus_cycle_rups_v1";
 const CYCLES = [
