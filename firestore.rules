@@ -75,6 +75,12 @@ service cloud.firestore {
       allow create, update, delete: if isSuperAdmin();
     }
 
+
+    match /leadershipProfiles/{userId} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+      allow read: if isSuperAdmin();
+    }
+
     match /serviceOrders/{orderId} {
       allow read: if isActiveHubAdmin()
         || (isSignedIn() && resource.data.uid == request.auth.uid);
