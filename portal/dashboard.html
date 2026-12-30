@@ -982,149 +982,199 @@
     pada tahap selanjutnya.
   -->
 
-  <script>
+  <script type="module">
+    import { supabase } from "./portal/supabase-client.js";
 
-    const fullName =
-      document.getElementById("fullName");
+    const fullName = document.getElementById("fullName");
+    const position = document.getElementById("position");
+    const bioInput = document.getElementById("bio");
+    const levelInput = document.getElementById("level");
+    const unitInput = document.getElementById("businessUnit") || document.getElementById("unit");
+    const branchInput = document.getElementById("branch");
+    const locationInput = document.getElementById("location");
 
-    const position =
-      document.getElementById("position");
+    const previewName = document.getElementById("previewName");
+    const previewPosition = document.getElementById("previewPosition");
+    const photoInput = document.getElementById("photoInput");
+    const photoPreview = document.getElementById("photoPreview");
+    const photoPlaceholder = document.getElementById("photoPlaceholder");
 
-    const previewName =
-      document.getElementById("previewName");
+    const saveDraftButton = document.getElementById("saveDraftButton");
+    const submitButton = document.getElementById("submitButton");
+    const profileForm =
+      (submitButton && submitButton.closest("form")) ||
+      document.getElementById("profileForm");
 
-    const previewPosition =
-      document.getElementById("previewPosition");
+    let latestPhotoDataUrl = "";
+    let currentProfileId = null;
 
-    const photoInput =
-      document.getElementById("photoInput");
+    if (fullName && previewName) {
+      fullName.addEventListener("input", () => {
+        previewName.textContent = fullName.value.trim() || "Leadership ASAS";
+      });
+    }
 
-    const photoPreview =
-      document.getElementById("photoPreview");
+    if (position && previewPosition) {
+      position.addEventListener("input", () => {
+        previewPosition.textContent = position.value.trim() || "Position not completed";
+      });
+    }
 
-    const photoPlaceholder =
-      document.getElementById("photoPlaceholder");
-
-
-    fullName.addEventListener(
-      "input",
-      () => {
-
-        previewName.textContent =
-          fullName.value.trim()
-          || "Leadership ASAS";
-
-      }
-    );
-
-
-    position.addEventListener(
-      "input",
-      () => {
-
-        previewPosition.textContent =
-          position.value.trim()
-          || "Position not completed";
-
-      }
-    );
-
-
-    photoInput.addEventListener(
-      "change",
-      (event) => {
-
-        const file =
-          event.target.files[0];
-
+    if (photoInput) {
+      photoInput.addEventListener("change", (event) => {
+        const file = event.target.files && event.target.files[0];
         if (!file) return;
 
-
         if (!file.type.startsWith("image/")) {
-
-          alert(
-            "File harus berupa gambar."
-          );
-
+          alert("File harus berupa gambar.");
           photoInput.value = "";
-
           return;
         }
 
-
-        const reader =
-          new FileReader();
-
-
-        reader.onload =
-          function(loadEvent) {
-
-            photoPreview.src =
-              loadEvent.target.result;
-
-            photoPreview.style.display =
-              "block";
-
-            photoPlaceholder.style.display =
-              "none";
-
-          };
-
-
+        const reader = new FileReader();
+        reader.onload = function (loadEvent) {
+          latestPhotoDataUrl = String((loadEvent.target && loadEvent.target.result) || "");
+          if (photoPreview) {
+            photoPreview.src = latestPhotoDataUrl;
+            photoPreview.style.display = "block";
+          }
+          if (photoPlaceholder) {
+            photoPlaceholder.style.display = "none";
+          }
+        };
         reader.readAsDataURL(file);
+      });
+    }
 
+    function readVal(el) {
+      return el && typeof el.value === "string" ? el.value.trim() : "";
+    }
+
+    function applyRowToForm(row) {
+      if (!row) return;
+      currentProfileId = row.id || null;
+      if (fullName && row.full_name) {
+        fullName.value = row.full_name;
+        if (previewName) previewName.textContent = row.full_name;
       }
-    );
-
-
-    document
-      .getElementById("saveDraftButton")
-      .addEventListener(
-        "click",
-        () => {
-
-          alert(
-            "Tampilan dashboard sudah siap. Penyimpanan data ke database akan diaktifkan pada tahap berikutnya."
-          );
-
+      if (position && row.position) {
+        position.value = row.position;
+        if (previewPosition) previewPosition.textContent = row.position;
+      }
+      if (bioInput && typeof row.bio === "string") bioInput.value = row.bio;
+      if (levelInput && row.level) levelInput.value = row.level;
+      if (unitInput && row.business_unit) unitInput.value = row.business_unit;
+      if (branchInput && row.branch) branchInput.value = row.branch;
+      if (locationInput && row.location) locationInput.value = row.location;
+      if (row.photo_url) {
+        latestPhotoDataUrl = row.photo_url;
+        if (photoPreview) {
+          photoPreview.src = row.photo_url;
+          photoPreview.style.display = "block";
         }
-      );
+        if (photoPlaceholder) photoPlaceholder.style.display = "none";
+      }
+    }
 
+    async function loadExistingProfile() {
+      try {
+        const { data: authData } = await supabase.auth.getUser();
+        const userId = authData && authData.user && authData.user.id;
+        if (!userId) return;
 
-    document
-      .getElementById("profileForm")
-      .addEventListener(
-        "submit",
-        (event) => {
+        const { data, error } = await supabase
+          .from("leadership_profiles")
+          .select("*")
+          .eq("user_id", userId)
+          .order("updated_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
 
-          event.preventDefault();
-
-          alert(
-            "Sistem approval akan dihubungkan ke database pada tahap berikutnya."
-          );
-
+        if (!error && data) {
+          applyRowToForm(data);
         }
+      } catch (err) {
+        console.warn("[Leadership Supabase] Gagal memuat profil:", err);
+      }
+    }
+
+    async function persistProfile(targetStatus) {
+      const nameVal = readVal(fullName);
+      const posVal = readVal(position);
+      if (!nameVal || !posVal) {
+        alert("Nama lengkap dan jabatan wajib diisi terlebih dahulu.");
+        return;
+      }
+
+      const { data: authData } = await supabase.auth.getUser();
+      const userId = (authData && authData.user && authData.user.id) || null;
+
+      const payload = {
+        full_name: nameVal,
+        position: posVal,
+        bio: readVal(bioInput),
+        level: readVal(levelInput) || null,
+        business_unit: readVal(unitInput) || null,
+        branch: readVal(branchInput) || null,
+        location: readVal(locationInput) || null,
+        photo_url: latestPhotoDataUrl || null,
+        status: targetStatus,
+        updated_at: new Date().toISOString()
+      };
+      if (userId) payload.user_id = userId;
+
+      let res;
+      if (currentProfileId) {
+        res = await supabase
+          .from("leadership_profiles")
+          .update(payload)
+          .eq("id", currentProfileId)
+          .select()
+          .single();
+      } else {
+        res = await supabase
+          .from("leadership_profiles")
+          .insert(payload)
+          .select()
+          .single();
+      }
+
+      if (res.error) {
+        alert("Gagal menyimpan ke Supabase (" + targetStatus + "): " + res.error.message);
+        return;
+      }
+
+      if (res.data && res.data.id) {
+        currentProfileId = res.data.id;
+      }
+
+      alert(
+        targetStatus === "pending"
+          ? "Profil berhasil diajukan untuk approval (status: Pending)."
+          : "Draft profil berhasil disimpan ke Supabase."
       );
+    }
 
+    if (saveDraftButton) {
+      saveDraftButton.addEventListener("click", () => persistProfile("draft"));
+    }
 
-    document
-      .getElementById("logoutButton")
-      .addEventListener(
-        "click",
-        () => {
+    if (profileForm) {
+      profileForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        persistProfile("pending");
+      });
+    } else if (submitButton) {
+      submitButton.addEventListener("click", (e) => {
+        e.preventDefault();
+        persistProfile("pending");
+      });
+    }
 
-          window.location.href =
-            "login.html";
-
-        }
-      );
-
+    loadExistingProfile();
   </script>
-<script type="module" src="./portal/dashboard-app.js?v=2"></script>
-  
 
-  <script src="nexus-workspace.js?v=1"></script>
-  <script src="nexus-cycle-rups.js?v=1"></script>
+  <script type="module" src="nexus-cycle-rups.js?v=2"></script>
   <script type="module" src="nexus-photo-upload.js?v=1"></script>
 <div class="deskawps-credit" style="margin:16px auto 20px;padding:8px 14px;text-align:center;font-size:12px;color:#64748b;">Created design &amp; development by deskawps</div>
 </body>
