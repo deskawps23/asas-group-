@@ -3,388 +3,763 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Satu Hub • Kasir Jasa Setrika</title>
+  <title>ASAS Group Global — Facility Service (Jasa Setrika)</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 560px; margin: 20px auto; padding: 0 14px; line-height: 1.45; }
-    label { display: block; margin-top: 10px; font-weight: 600; }
-    input, select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
-    .row-btn { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    button { padding: 9px 12px; cursor: pointer; }
-    pre { background: #f4f4f4; padding: 12px; white-space: pre-wrap; border-radius: 6px; margin-top: 14px; }
-    #qrisArea { margin-top: 12px; }
+    :root {
+      --bg: #ffffff;
+      --grid: rgba(15, 23, 42, 0.04);
+      --ink: #0f172a;
+      --muted: #475569;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --navy: #0b1324;
+      --navy-2: #131f38;
+      --orange: #f59e0b;
+      --orange-btn: #ea580c;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0 0 60px;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--navy); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px;
+    }
+    .brand-title { font-size: 14px; font-weight: 800; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .brand-sub span { color: var(--emerald); font-weight: 700; }
+
+    .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
+    .hero { text-align: center; padding: 14px 4px 18px; }
+    .kicker-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #fff; border: 1px solid var(--border);
+      padding: 6px 13px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .dot-em { width: 7px; height: 7px; border-radius: 999px; background: var(--emerald); }
+    .hero h1 {
+      margin: 14px 0 10px;
+      font-size: 27px; line-height: 1.18; letter-spacing: -0.5px;
+      font-weight: 800;
+    }
+    .hero h1 em { font-style: normal; color: var(--emerald); }
+    .hero p {
+      margin: 0 auto 18px; max-width: 540px;
+      font-size: 14px; line-height: 1.6; color: var(--muted);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 18px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer;
+    }
+    .btn-dark { background: var(--navy); color: #fff; width: 100%; }
+    .btn-light { background: #fff; color: var(--ink); border: 1px solid var(--border); width: 100%; margin-top: 8px; }
+    .btn-em { background: var(--emerald); color: #fff; }
+    .btn-wa { background: var(--orange-btn); color: #fff; }
+    .btn-sm { padding: 8px 12px; border-radius: 9px; font-size: 12px; font-weight: 700; background: var(--navy); color: #fff; border: none; cursor: pointer; }
+    .btn-sm.em { background: var(--emerald); }
+
+    .dark-card {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff; border-radius: 20px; padding: 20px; margin-top: 16px;
+      box-shadow: 0 14px 30px rgba(11, 19, 36, 0.2);
+    }
+    .dark-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    .dark-kicker { font-size: 10px; font-weight: 800; letter-spacing: 1px; color: var(--orange); text-transform: uppercase; }
+    .dark-title { font-size: 19px; font-weight: 800; margin-top: 4px; line-height: 1.25; }
+    .dark-pill {
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 10px; white-space: nowrap;
+    }
+    .svc-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      padding: 13px 0; border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .svc-row strong { display: block; font-size: 14px; color: #fff; }
+    .svc-row p { margin: 3px 0 0; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+    .svc-tag { font-size: 12px; font-weight: 700; color: #e2e8f0; white-space: nowrap; }
+    .dark-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px; color: #cbd5e1;
+    }
+    .dark-foot a { color: #fbbf24; font-weight: 700; text-decoration: none; }
+
+    .sec-head { margin-top: 26px; margin-bottom: 12px; }
+    .sec-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.8px; color: var(--emerald); text-transform: uppercase; }
+    .sec-head h2 { margin: 5px 0 6px; font-size: 21px; line-height: 1.22; font-weight: 800; }
+    .sec-head p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    .num-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .num-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--navy); color: #fff; font-size: 12px; font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .num-badge.em { background: var(--emerald); }
+    .num-card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+    .num-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    .rate-table {
+      width: 100%; border-collapse: collapse; background: #fff;
+      border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+    .rate-table th {
+      background: var(--navy); color: #fff; font-size: 10px; letter-spacing: 0.6px;
+      text-transform: uppercase; padding: 11px 10px; text-align: left;
+    }
+    .rate-table td { padding: 12px 10px; border-top: 1px solid var(--border); vertical-align: middle; font-size: 12px; }
+    .rate-table tr.pop { background: #fffbeb; }
+    .badge-pop {
+      display: inline-block; background: var(--orange-btn); color: #fff;
+      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 4px;
+    }
+    .price-val { font-weight: 800; color: var(--ink); font-size: 13px; white-space: nowrap; }
+
+    .form-card {
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 18px;
+      padding: 18px; margin-top: 16px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+    .row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    label { font-size: 12px; font-weight: 700; }
+    input, select {
+      width: 100%; padding: 10px 11px; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-size: 14px; font-family: inherit; background: #fff;
+    }
+    .est-box {
+      background: var(--emerald-soft); border: 1px solid #a7f3d0;
+      border-radius: 12px; padding: 12px; margin-top: 8px;
+    }
+    .badge-wait {
+      display: inline-block; background: #fef3c7; color: #92400e;
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    }
+    .est-total { font-size: 17px; font-weight: 800; color: var(--navy); margin-top: 6px; }
+    .act-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   </style>
 </head>
 <body>
-  <h2>Kasir & Verifikasi Jasa Setrika</h2>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-box">
+        <div class="brand-icon">AGG</div>
+        <div>
+          <div class="brand-title">ASAS Group Global</div>
+          <div class="brand-sub">Facility Service • <span>Pilot Zona 1 Aktif</span></div>
+        </div>
+      </div>
+      <a href="#formCalc" class="btn-sm em" style="text-decoration:none;">Pesan</a>
+    </div>
+  </header>
 
-  <label for="orderId">ID Order</label>
-  <input id="orderId" type="text" placeholder="ORD-001" />
+  <div class="wrap">
+    <section class="hero">
+      <div class="kicker-pill"><span class="dot-em"></span> ASAS Group Global • Facility Service — Pilot Zona 1</div>
+      <h1>Layanan <em>Facility Service</em> Setrika yang Terukur &amp; Terpercaya</h1>
+      <p>Standar layanan perawatan pakaian &amp; busana di bawah Facility Service ASAS Group Global—rapi, terjadwal, dan tercatat dengan verifikasi operasional.</p>
+      <a href="#formCalc" class="btn btn-dark">Buat Jadwal &amp; Estimasi →</a>
+      <a href="#daftarTarif" class="btn btn-light">Tinjau Tarif Jasa Setrika</a>
+    </section>
 
-  <label for="beratKg">Berat Aktual (kg)</label>
-  <input id="beratKg" type="number" step="0.1" value="3.5" />
+    <section class="dark-card">
+      <div class="dark-top">
+        <div>
+          <div class="dark-kicker">Ringkasan Unit Facility Service</div>
+          <div class="dark-title">ASAS Group Global — Pilot Zona 1 Setrika</div>
+        </div>
+        <div class="dark-pill">Layanan Aktif</div>
+      </div>
 
-  <label for="tarifKg">Tarif / kg (Rp)</label>
-  <input id="tarifKg" type="number" value="6000" />
+      <div class="svc-row">
+        <div>
+          <strong>Setrika Reguler Kiloan</strong>
+          <p>Penanganan setrika rapi untuk kebutuhan pakaian harian rumah tangga &amp; unit.</p>
+        </div>
+        <div class="svc-tag">Aktif</div>
+      </div>
 
-  <label for="paymentMethod">Metode Pembayaran</label>
-  <select id="paymentMethod">
-    <option value="cash">Cash (Tunai)</option>
-    <option value="qris">QRIS Statis (Zeevanna Digi &amp; Krea...)</option>
-  </select>
+      <div class="svc-row">
+        <div>
+          <strong>Setrika Ekspres Kiloan</strong>
+          <p>Prioritas jadwal setrika cepat untuk kebutuhan operasional &amp; seragam kerja.</p>
+        </div>
+        <div class="svc-tag">Aktif</div>
+      </div>
 
-  <div id="operatorBox">
-  <label for="opPenyetrika">Penyetrika</label>
-  <input id="opPenyetrika" type="text" placeholder="Nama / Tim Penyetrika" value="Tim Setrika" />
+      <div class="svc-row">
+        <div>
+          <strong>Setrika Satuan &amp; Hanger</strong>
+          <p>Penanganan khusus kemeja, pakaian formal, atau item dengan penataan hanger.</p>
+        </div>
+        <div class="svc-tag">Aktif</div>
+      </div>
 
-  <label for="opKurir">Kurir</label>
-  <input id="opKurir" type="text" placeholder="Nama / Tim Kurir" value="Tim Kurir" />
+      <div class="dark-foot">
+        <span>Unit: Facility Service ASAS Group Global</span>
+        <a href="#formCalc">Hitung Biaya →</a>
+      </div>
+    </section>
 
-  <label for="opAdmin">Admin</label>
-  <input id="opAdmin" type="text" placeholder="Nama Admin Kasir" value="Admin Kasir" />
+    <div class="sec-head">
+      <div class="sec-kicker">Standar Operasional Facility Service</div>
+      <h2>Tata Kelola Layanan yang Dapat Dipertanggungjawabkan</h2>
+      <p>Alur layanan mengikuti pencatatan status dan verifikasi unit secara tertib.</p>
+    </div>
 
-  <label for="opPic">PIC</label>
-  <input id="opPic" type="text" placeholder="Nama PIC Lapangan" value="PIC Lapangan" />
-</div>
+    <div class="num-card">
+      <div class="num-badge">01</div>
+      <h3>Pencatatan &amp; Verifikasi Awal</h3>
+      <p>Setiap pesanan masuk tercatat dengan status awal <strong>MENUNGGU_VERIFIKASI</strong> sebelum diproses lebih lanjut oleh petugas.</p>
+    </div>
+    <div class="num-card">
+      <div class="num-badge em">02</div>
+      <h3>Eksekusi Setrika Terstandar</h3>
+      <p>Pengerjaan setrika, pilihan aroma, serta pengaturan lipat rapi atau hanger sesuai permintaan pelanggan.</p>
+    </div>
+    <div class="num-card">
+      <div class="num-badge">03</div>
+      <h3>Konfirmasi &amp; Rekap Layanan</h3>
+      <p>Konfirmasi langsung ke admin WA serta pencatatan transaksi untuk rekap operasional unit.</p>
+    </div>
 
-<div id="cashBox">
-    <label for="cashReceived">Uang Diterima Cash (Rp)</label>
-    <input id="cashReceived" type="number" value="25000" />
+    <div id="daftarTarif" class="sec-head">
+      <div class="sec-kicker">Struktur Tarif Aktif</div>
+      <h2>Daftar Tarif Jasa Setrika</h2>
+      <p>Klik <strong>Gunakan Tarif</strong> untuk memuat paket ke form estimasi Facility Service ASAS Group Global.</p>
+    </div>
+
+    <table class="rate-table">
+      <thead>
+        <tr>
+          <th>Paket Setrika</th>
+          <th>Cakupan Layanan</th>
+          <th>Tarif</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Reguler Kiloan</strong></td>
+          <td>Pakaian harian, lipat rapi</td>
+          <td class="price-val">Rp 6.000 / kg</td>
+          <td><button type="button" class="btn-sm" onclick="pilihTarif('REGULER', 6000, 'kg')">Gunakan Tarif</button></td>
+        </tr>
+        <tr class="pop">
+          <td><strong>Ekspres Kiloan</strong> <span class="badge-pop">Prioritas</span></td>
+          <td>Pengerjaan cepat kiloan</td>
+          <td class="price-val">Rp 10.000 / kg</td>
+          <td><button type="button" class="btn-sm em" onclick="pilihTarif('EKSPRES', 10000, 'kg')">Gunakan Tarif</button></td>
+        </tr>
+        <tr>
+          <td><strong>Satuan Potong</strong></td>
+          <td>Kemeja / item satuan</td>
+          <td class="price-val">Rp 8.000 / pcs</td>
+          <td><button type="button" class="btn-sm" onclick="pilihTarif('SATUAN', 8000, 'pcs')">Gunakan Tarif</button></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section id="formCalc" class="form-card">
+      <div class="sec-kicker">Form Pemesanan Facility Service</div>
+      <h2 style="margin:4px 0 12px;font-size:20px;">Order Jasa Setrika — ASAS Group Global</h2>
+
+      <form id="orderForm">
+        <div class="row"><label for="nama">Nama Pelanggan</label><input id="nama" required placeholder="Contoh: Rina Wijaya" /></div>
+        <div class="row"><label for="wa">No. WhatsApp</label><input id="wa" required placeholder="Contoh: 081234567890" /></div>
+        <div class="row"><label for="alamat">Alamat Antar-Jemput</label><input id="alamat" required placeholder="Alamat lengkap / patokan" /></div>
+        <div class="row">
+          <label for="layanan">Paket Jasa Setrika</label>
+          <select id="layanan">
+            <option value="REGULER" data-rate="6000" data-unit="kg">Reguler Kiloan (Rp 6.000/kg)</option>
+            <option value="EKSPRES" data-rate="10000" data-unit="kg">Ekspres Kiloan (Rp 10.000/kg)</option>
+            <option value="SATUAN" data-rate="8000" data-unit="pcs">Satuan Potong (Rp 8.000/pcs)</option>
+          </select>
+        </div>
+        <div class="row"><label id="qtyLbl" for="qty">Estimasi Berat (kg)</label><input id="qty" type="number" step="0.5" min="0.5" value="3" required /></div>
+        <div class="row">
+          <label for="parfum">Parfum &amp; Kerapian</label>
+          <select id="parfum">
+            <option value="Fresh Blossom • Lipat Rapi">Fresh Blossom • Lipat Rapi</option>
+            <option value="Lavender Soft • Lipat Rapi">Lavender Soft • Lipat Rapi</option>
+            <option value="Sakura Morning • Hanger">Sakura Morning • Hanger</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="bayar">Metode Pembayaran</label>
+          <select id="bayar">
+            <option value="CASH">CASH</option>
+            <option value="QRIS">QRIS</option>
+          </select>
+        </div>
+
+        <div class="est-box">
+          <div>Status Awal: <span class="badge-wait">MENUNGGU_VERIFIKASI</span></div>
+          <div id="estDetail" style="font-size:12px;color:var(--muted);margin-top:5px;"></div>
+          <div class="est-total" id="estTotal">Perkiraan: Rp 18.000</div>
+        </div>
+
+        <div class="act-row">
+          <button type="submit" class="btn btn-em">Kirim Pesanan</button>
+          <a id="btnWa" href="https://wa.me/6285695272863" target="_blank" rel="noopener" class="btn btn-wa">Konfirmasi WA Admin (6285695272863)</a>
+        </div>
+        <div id="msg" style="margin-top:10px;font-size:13px;font-weight:700;color:var(--emerald);"></div>
+      </form>
+    </section>
   </div>
 
-  <div class="row-btn">
-    <button id="btnHitung" type="button">Hitung Billing</button>
-    <button id="btnStruk" type="button">Buat Struk</button>
-    <button id="btnSimpanLunas" type="button">Simpan &amp; Tandai Lunas</button>
-  </div>
+  <script>
+    const ADMIN_WA = "6285695272863";
+    const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+    const form = document.getElementById("orderForm");
 
-  <div id="qrisArea"></div>
-  <pre id="outputBox">Siap memproses order jasa setrika.</pre>
-
-  <script src="./portal/asas-upgrade.js"></script>
-  <script type="module">
-    import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { db, ensureCustomerAuth } from "./firebase-config.js";
-
-    const PORSI = { kasir: 15, operasional: 25, pusat: 60 };
-    const QRIS_INFO = {
-      merchant: "Zeevanna Digi & Krea...",
-      nmid: "ID1026556910978",
-      terminal: "A01",
-      imageSrc: "./assets/qris-zeevanna.jpg"
+    window.pilihTarif = function (kode, rate, unit) {
+      const sel = document.getElementById("layanan");
+      sel.value = kode;
+      const opt = sel.options[sel.selectedIndex];
+      opt.dataset.rate = rate;
+      opt.dataset.unit = unit;
+      hitung();
+      document.getElementById("formCalc").scrollIntoView({ behavior: "smooth" });
     };
 
-    const paymentSelect = document.getElementById("paymentMethod");
-    const cashBox = document.getElementById("cashBox");
-    const qrisArea = document.getElementById("qrisArea");
-    const outputBox = document.getElementById("outputBox");
-
-    function hitungBagiHasil(totalMasuk, porsi = PORSI) {
-      const nominal = Math.max(0, Math.round(Number(totalMasuk || 0)));
-      const kasir = Math.round((nominal * Number(porsi.kasir || 0)) / 100);
-      const operasional = Math.round((nominal * Number(porsi.operasional || 0)) / 100);
-      const pusat = Math.max(0, nominal - kasir - operasional);
-      return { totalMasuk: nominal, kasir, operasional, pusat, porsi };
-    }
-
-    function getOrderData() {
-      const orderId = document.getElementById("orderId").value.trim();
-      const beratKg = Number(document.getElementById("beratKg").value || 0);
-      const tarifKg = Number(document.getElementById("tarifKg").value || 0);
-      const totalBilling = Math.round(beratKg * tarifKg);
-      const paymentMethod = paymentSelect.value;
-      const cashReceived = Number(document.getElementById("cashReceived").value || 0);
-
-      let paidAmount = totalBilling;
-      let changeAmount = 0;
-
-      if (paymentMethod === "cash") {
-        if (cashReceived < totalBilling) {
-          throw new Error("Uang cash kurang dari total tagihan (Rp " + totalBilling.toLocaleString("id-ID") + ").");
-        }
-        changeAmount = Math.round(cashReceived - totalBilling);
-      }
-
-      const bagiHasil = hitungBagiHasil(paidAmount, PORSI);
+    function ambil(id = "DRAFT") {
+      const sel = document.getElementById("layanan");
+      const opt = sel.options[sel.selectedIndex];
+      const rate = Number(opt.dataset.rate || 6000);
+      const unit = opt.dataset.unit || (sel.value === "SATUAN" ? "pcs" : "kg");
+      const qty = Math.max(0, parseFloat(document.getElementById("qty").value) || 0);
+      const nama = document.getElementById("nama").value.trim() || "-";
+      const wa = document.getElementById("wa").value.trim() || "-";
+      const alamat = document.getElementById("alamat").value.trim() || "-";
       return {
-        orderId,
-        beratKg,
-        tarifKg,
-        totalBilling,
-        paymentMethod,
-        cashReceived: paymentMethod === "cash" ? Math.round(cashReceived) : paidAmount,
-        changeAmount,
-        paidAmount,
-        bagiHasil
+        id, status: "MENUNGGU_VERIFIKASI", unitDivisi: "Facility Service ASAS Group Global", lokasiInfo: (typeof getLocText === "function" ? getLocText() : ""),
+        nama, wa, alamat, layanan: sel.value, rate, unit, qty,
+        total: Math.round(qty * rate),
+        parfum: document.getElementById("parfum").value,
+        bayar: document.getElementById("bayar").value
       };
     }
 
-    function renderPaymentHelper() {
-      const { totalBilling } = (() => {
-        const b = Number(document.getElementById("beratKg").value || 0);
-        const t = Number(document.getElementById("tarifKg").value || 0);
-        return { totalBilling: Math.round(b * t) };
-      })();
-
-      if (paymentSelect.value === "cash") {
-        cashBox.style.display = "block";
-        qrisArea.innerHTML = "";
-      } else {
-        cashBox.style.display = "none";
-        qrisArea.innerHTML =
-          "<div><strong>Pembayaran QRIS • Tagihan: Rp " + totalBilling.toLocaleString("id-ID") + "</strong></div>" +
-          "<div>Merchant: " + QRIS_INFO.merchant + " | NMID: " + QRIS_INFO.nmid + " (" + QRIS_INFO.terminal + ")</div>" +
-          "<img src=\"" + QRIS_INFO.imageSrc + "\" alt=\"QRIS Zeevanna\" style=\"max-width:220px;margin-top:8px;border:1px solid #ccc;\" onerror=\"this.replaceWith(Object.assign(document.createElement('div'),{textContent:'File ./assets/qris-zeevanna.jpg belum ditemukan di folder assets/.'}))\" />";
-      }
+    function buatWa(d) {
+      const text = [
+        "Halo Admin Facility Service ASAS Group Global, konfirmasi pesanan setrika:",
+        "Order: " + d.id + " (" + d.status + ")",
+        "Nama: " + d.nama + " (" + d.wa + ")",
+        "Alamat: " + d.alamat,
+        d.lokasiInfo ? "Lokasi/Area: " + d.lokasiInfo : "",
+        "Layanan: " + d.layanan + " " + d.qty + d.unit + " = " + rp(d.total),
+        "Opsi: " + d.parfum + " | Bayar: " + d.bayar
+      ].join("
+");
+      return "https://wa.me/" + ADMIN_WA + "?text=" + encodeURIComponent(text);
     }
 
-    paymentSelect.addEventListener("change", renderPaymentHelper);
-    document.getElementById("beratKg").addEventListener("input", renderPaymentHelper);
-    document.getElementById("tarifKg").addEventListener("input", renderPaymentHelper);
-    renderPaymentHelper();
+    function hitung() {
+      const d = ambil();
+      document.getElementById("qtyLbl").textContent = d.unit === "pcs" ? "Estimasi Jumlah (pcs)" : "Estimasi Berat (kg)";
+      document.getElementById("estDetail").textContent = d.layanan + " (" + rp(d.rate) + "/" + d.unit + ") • " + d.parfum + " • " + d.bayar;
+      document.getElementById("estTotal").textContent = "Perkiraan: " + rp(d.total);
+      document.getElementById("btnWa").href = buatWa(d);
+    }
 
-    document.getElementById("btnHitung").addEventListener("click", () => {
-      try {
-        const d = getOrderData();
-        const bh = d.bagiHasil;
-        let teks =
-          "Order: " + (d.orderId || "-") + "\n" +
-          "Berat x Tarif: " + d.beratKg + " kg x Rp " + d.tarifKg.toLocaleString("id-ID") + "\n" +
-          "Total Tagihan: Rp " + d.totalBilling.toLocaleString("id-ID") + "\n" +
-          "Metode: " + d.paymentMethod.toUpperCase();
-
-        if (d.paymentMethod === "cash") {
-          teks += "\nUang Diterima: Rp " + d.cashReceived.toLocaleString("id-ID") +
-                  "\nKembalian: Rp " + d.changeAmount.toLocaleString("id-ID");
-        }
-
-        teks += "\n--- Bagi Hasil (15/25/60) ---" +
-                "\nKasir (15%): Rp " + bh.kasir.toLocaleString("id-ID") +
-                "\nOperasional (25%): Rp " + bh.operasional.toLocaleString("id-ID") +
-                "\nPusat (60%): Rp " + bh.pusat.toLocaleString("id-ID");
-
-        outputBox.textContent = teks;
-      } catch (err) {
-        outputBox.textContent = "Error: " + err.message;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const d = ambil("ASAS-" + Date.now().toString().slice(-6));
+      if (typeof window.saveServiceOrder === "function") {
+        await window.saveServiceOrder(d);
       }
+      document.getElementById("btnWa").href = buatWa(d);
+      document.getElementById("msg").textContent = "Pesanan " + d.id + " tercatat (MENUNGGU_VERIFIKASI).";
     });
 
-    document.getElementById("btnStruk").addEventListener("click", () => {
-      try {
-        const d = getOrderData();
-        renderPaymentHelper();
-        let struk =
-          "=== STRUK JASA SETRIKA ===\n" +
-          "ID Order: " + (d.orderId || "-") + "\n" +
-          "Berat: " + d.beratKg + " kg\n" +
-          "Tarif: Rp " + d.tarifKg.toLocaleString("id-ID") + "/kg\n" +
-          "TOTAL: Rp " + d.totalBilling.toLocaleString("id-ID") + "\n" +
-          "Metode: " + d.paymentMethod.toUpperCase();
+    form.addEventListener("input", hitung);
+    form.addEventListener("change", hitung);
+    hitung();
+  
+    const btnLoc = document.getElementById("btnAmbilLokasi");
+    const locStatus = document.getElementById("locStatus");
+    const coordInput = document.getElementById("koordinatLokasi");
+    const areaInput = document.getElementById("areaLokasi");
 
-        if (d.paymentMethod === "cash") {
-          struk += "\nTunai: Rp " + d.cashReceived.toLocaleString("id-ID") +
-                   "\nKembali: Rp " + d.changeAmount.toLocaleString("id-ID");
-        } else {
-          struk += "\nMerchant: " + QRIS_INFO.merchant +
-                   "\nNMID: " + QRIS_INFO.nmid + " (" + QRIS_INFO.terminal + ")";
+    function getLocText() {
+      const area = areaInput ? areaInput.value.trim() : "";
+      const coord = coordInput ? coordInput.value.trim() : "";
+      const parts = [];
+      if (area) parts.push("Area: " + area);
+      if (coord) parts.push("Lokasi: " + coord);
+      return parts.join(" | ");
+    }
+
+    if (btnLoc) {
+      btnLoc.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          locStatus.textContent = "Perangkat/browser tidak mendukung geolokasi. Isi manual atau ketik area/patokan.";
+          return;
         }
-
-        struk += "\n===========================";
-        outputBox.textContent = struk;
-      } catch (err) {
-        outputBox.textContent = "Error: " + err.message;
-      }
-    });
-
-    document.getElementById("btnSimpanLunas").addEventListener("click", async () => {
-      try {
-        await ensureCustomerAuth();
-        const d = getOrderData();
-        if (!d.orderId) throw new Error("ID Order wajib diisi.");
-
-        await setDoc(
-          doc(db, "serviceOrders", d.orderId),
-          {
-            orderId: d.orderId,
-            serviceType: "setrika",
-            beratKg: d.beratKg,
-            tarifKg: d.tarifKg,
-            totalBilling: d.totalBilling,
-            paidAmount: d.paidAmount,
-            paymentMethod: d.paymentMethod,
-            cashReceived: d.cashReceived,
-            changeAmount: d.changeAmount,
-            paymentStatus: "lunas",
-            status: "selesai_bayar",
-            qrisNmid: d.paymentMethod === "qris" ? QRIS_INFO.nmid : null,
-                    bagiHasil: d.bagiHasil,
-        operators: {
-          penyetrika: document.getElementById("opPenyetrika")?.value.trim() || "Tim Setrika",
-          kurir: document.getElementById("opKurir")?.value.trim() || "Tim Kurir",
-          admin: document.getElementById("opAdmin")?.value.trim() || "Admin Kasir",
-          pic: document.getElementById("opPic")?.value.trim() || "PIC Lapangan",
-        },
-            paidAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
+        locStatus.textContent = "Mengambil lokasi GPS...";
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(6);
+            const lng = pos.coords.longitude.toFixed(6);
+            coordInput.value = "https://maps.google.com/?q=" + lat + "," + lng;
+            locStatus.textContent = "Lokasi aktif (" + lat + ", " + lng + ").";
+            hitung();
           },
-          { merge: true }
+          (err) => {
+            locStatus.textContent = "Lokasi belum aktif / ditolak (" + err.message + "). Aktifkan Lokasi/GPS di HP atau isi manual.";
+          },
+          { enableHighAccuracy: true, timeout: 10000 }
         );
-
-        const bh = d.bagiHasil;
-        outputBox.textContent =
-          "Tersimpan & LUNAS (" + d.orderId + ") via " + d.paymentMethod.toUpperCase() + "\n" +
-          "Masuk: Rp " + d.paidAmount.toLocaleString("id-ID") +
-          (d.paymentMethod === "cash" ? " | Kembali: Rp " + d.changeAmount.toLocaleString("id-ID") : "") + "\n" +
-          "Bagi Hasil -> Kasir: Rp " + bh.kasir.toLocaleString("id-ID") +
-          " | Ops: Rp " + bh.operasional.toLocaleString("id-ID") +
-          " | Pusat: Rp " + bh.pusat.toLocaleString("id-ID");
-      } catch (err) {
-        outputBox.textContent = "Gagal simpan: " + err.message;
-      }
-    });
-  </script>
-
-<!-- AI_SMART_DISPATCH_START -->
-<section id="aiSmartDispatch" style="margin-top:18px;padding:16px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;border-radius:12px;border:1px solid #334155;font-family:sans-serif;">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-    <div>
-      <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#38bdf8;font-weight:bold;">AI Dispatch & Live Radar</div>
-      <h3 style="margin:2px 0 0;font-size:16px;">Notifikasi Pintar ke Admin (6285695272863)</h3>
-    </div>
-    <span style="padding:4px 10px;border-radius:999px;background:#064e3b;color:#6ee7b7;font-size:12px;font-weight:bold;">Radar Aktif</span>
-  </div>
-
-  <div id="radarNewOrderCard" style="display:none;margin-top:12px;padding:12px;background:rgba(251,191,36,0.14);border:1px solid #f59e0b;border-radius:8px;">
-    <div id="radarNewOrderText" style="font-size:13px;color:#fef3c7;margin-bottom:8px;font-weight:bold;"></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button id="btnRadarSendWa" type="button" style="padding:7px 12px;background:#22c55e;color:#052e16;border:none;border-radius:6px;cursor:pointer;font-weight:bold;font-size:12px;">Kirim ke WA Admin</button>
-      <button id="btnRadarDismiss" type="button" style="padding:7px 12px;background:#334155;color:#f8fafc;border:none;border-radius:6px;cursor:pointer;font-size:12px;">Tutup Alert</button>
-    </div>
-  </div>
-
-  <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
-    <button id="btnAiGenerateMsg" type="button" style="padding:8px 12px;background:#38bdf8;color:#0f172a;border:none;border-radius:7px;cursor:pointer;font-weight:bold;font-size:12px;">Rakit Pesan AI</button>
-    <a id="linkAiWaAdmin" href="https://wa.me/6285695272863" target="_blank" rel="noopener" style="display:inline-block;padding:8px 12px;background:#22c55e;color:#052e16;border-radius:7px;text-decoration:none;font-weight:bold;font-size:12px;">Buka WA Admin</a>
-    <button id="btnAiCopyMsg" type="button" style="padding:8px 12px;background:#334155;color:#f8fafc;border:none;border-radius:7px;cursor:pointer;font-size:12px;">Salin Teks</button>
-  </div>
-
-  <div id="aiDispatchPreview" style="margin-top:12px;padding:12px;background:#020617;border:1px solid #1e293b;border-radius:8px;white-space:pre-line;font-size:12.5px;line-height:1.5;color:#e2e8f0;">
-Klik "Rakit Pesan AI" untuk menyusun pesan otomatis ke admin (6285695272863), atau tunggu pesanan baru masuk lewat radar real-time.
-  </div>
-</section>
-
-<script type="module">
-  import { collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const ADMIN_WA = "6285695272863";
-  const previewEl = document.getElementById("aiDispatchPreview");
-  const waLinkEl = document.getElementById("linkAiWaAdmin");
-  const radarCardEl = document.getElementById("radarNewOrderCard");
-  const radarTextEl = document.getElementById("radarNewOrderText");
-
-  let latestRadarOrder = null;
-  let initialSnapshotDone = false;
-
-  const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
-
-  function susunPesanAi(orderData = {}) {
-    const orderId = orderData.orderId || (document.getElementById("orderId")?.value || "").trim() || "-";
-    const status = orderData.status || "MENUNGGU_VERIFIKASI";
-    const customerName = orderData.customerName || "-";
-    const customerWa = orderData.customerWa || "-";
-    const pickupAddress = orderData.pickupAddress || "-";
-    const weight = Number(orderData.actualWeight ?? orderData.estimatedWeight ?? document.getElementById("actualWeight")?.value ?? document.getElementById("weight")?.value ?? 0);
-    const tariff = Number(orderData.tariffPerKg ?? document.getElementById("tariff")?.value ?? 6000);    const total = Number(orderData.total ?? orderData.estimatedTotal ?? Math.round(weight * tariff));
-    const paymentMethod = (orderData.paymentMethod || document.getElementById("paymentMethod")?.value || "CASH").toUpperCase();
-
-    const tim = Math.round(total * 0.15);
-    const ops = Math.round(total * 0.25);
-    const pusat = total - tim - ops;
-
-    const pSetrika = Math.round(tim * 0.40);
-    const pKurir = Math.round(tim * 0.25);
-    const pAdmin = Math.round(tim * 0.20);
-    const pPic = tim - pSetrika - pKurir - pAdmin;
-
-    const teks =
-      "[AI SMART DISPATCH — SETRIKA]\n" +
-      "Order: " + orderId + " | Status: " + status + "\n" +
-      "Pelanggan: " + customerName + " (" + customerWa + ")\n" +
-      "Alamat: " + pickupAddress + "\n" +
-      "Berat: " + weight + " kg x " + rp(tariff) + " = " + rp(total) + " (" + paymentMethod + ")\n" +
-      "Bagi Hasil (15/25/60): Tim " + rp(tim) + " | Ops " + rp(ops) + " | Pusat " + rp(pusat) + "\n" +
-      "Tim (40/25/20/15): Setrika " + rp(pSetrika) + ", Kurir " + rp(pKurir) + ", Admin " + rp(pAdmin) + ", PIC " + rp(pPic);
-
-    return { teks, waUrl: "https://wa.me/" + ADMIN_WA + "?text=" + encodeURIComponent(teks) };
-  }
-
-  function mainkanNadaAlert() {
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      const ctx = new AudioCtx();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(784, ctx.currentTime);
-      osc.frequency.setValueAtTime(1046.5, ctx.currentTime + 0.09);
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.22);
-    } catch (_) {}
-  }
-
-  document.getElementById("btnAiGenerateMsg")?.addEventListener("click", () => {
-    const res = susunPesanAi(latestRadarOrder || {});
-    previewEl.textContent = res.teks;
-    waLinkEl.href = res.waUrl;
-  });
-
-  document.getElementById("btnAiCopyMsg")?.addEventListener("click", async () => {
-    const res = susunPesanAi(latestRadarOrder || {});
-    previewEl.textContent = res.teks;
-    waLinkEl.href = res.waUrl;
-    try {
-      await navigator.clipboard.writeText(res.teks);
-      previewEl.textContent = res.teks + "\n\n[Teks berhasil disalin]";
-    } catch (_) {}
-  });
-
-  document.getElementById("btnRadarSendWa")?.addEventListener("click", () => {
-    const res = susunPesanAi(latestRadarOrder || {});
-    previewEl.textContent = res.teks;
-    window.open(res.waUrl, "_blank", "noopener");
-  });
-
-  document.getElementById("btnRadarDismiss")?.addEventListener("click", () => {
-    radarCardEl.style.display = "none";
-  });
-
-  const dbInstance = window.db || (typeof db !== "undefined" ? db : null);
-  if (dbInstance) {
-    const qPending = query(collection(dbInstance, "serviceOrders"), where("status", "==", "MENUNGGU_VERIFIKASI"));
-    onSnapshot(qPending, (snap) => {
-      if (!initialSnapshotDone) {
-        initialSnapshotDone = true;
-        return;
-      }
-      snap.docChanges().forEach((chg) => {
-        if (chg.type === "added") {
-          const data = { id: chg.doc.id, ...chg.doc.data() };
-          latestRadarOrder = data;
-          const res = susunPesanAi(data);
-          radarTextEl.textContent = "Order baru masuk: " + (data.orderId || chg.doc.id) + " — " + (data.customerName || "Pelanggan") + " (" + (data.estimatedWeight || 0) + " kg)";
-          radarCardEl.style.display = "block";
-          previewEl.textContent = res.teks;
-          waLinkEl.href = res.waUrl;
-          mainkanNadaAlert();
-        }
       });
+    }
+
+    [areaInput, coordInput].forEach((el) => {
+      if (el) {
+        el.addEventListener("input", hitung);
+        el.addEventListener("change", hitung);
+      }
+    });
+
+  </script>
+  <script src="auto-jawab-ai.js"></script>
+  <footer style="max-width:720px;margin:20px auto 0;padding:14px 16px;text-align:center;font-size:12px;color:#475569;border-top:1px solid #e2e8f0;">
+    Design &amp; Development by <strong>deskawps</strong> • ASAS Group Global — Facility Service
+  </footer>
+<script id="asas-holistic-bridge">
+(function () {
+  const ADMIN_WA = "6285695272863";
+  const ADMIN_NAME = "Deska Wiata Praja";
+  const STORAGE_KEY = "serviceOrders";
+
+  function normalizePhone(raw) {
+    let digits = String(raw || "").replace(/\D/g, "");
+    if (!digits) return "";
+    if (digits.startsWith("0")) digits = "62" + digits.slice(1);
+    else if (digits.startsWith("8")) digits = "62" + digits;
+    return digits;
+  }
+
+  function loadAllOrders() {
+    const merged = [];
+    const seen = new Set();
+    const keys = Object.keys(localStorage).filter((k) =>
+      k === STORAGE_KEY || /order|setrika|asas/i.test(k)
+    );
+    if (!keys.includes(STORAGE_KEY)) keys.unshift(STORAGE_KEY);
+
+    for (const k of keys) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(k) || "null");
+        const items = Array.isArray(parsed)
+          ? parsed
+          : parsed && typeof parsed === "object" && (parsed.id || parsed.nama)
+          ? [parsed]
+          : [];
+        for (const item of items) {
+          if (!item || typeof item !== "object") continue;
+          const id = String(item.id || ("ORD-" + (merged.length + 1)));
+          const sig = id + "|" + (item.noHp || "") + "|" + (item.createdAt || "");
+          if (seen.has(sig)) continue;
+          seen.add(sig);
+          merged.push({
+            id,
+            nama: item.nama || item.customerName || "Pelanggan",
+            noHp: normalizePhone(item.noHp || item.phone || item.wa || ""),
+            zona: item.zona || item.area || "Pilot Zona 1",
+            alamat: item.alamat || item.lokasiInfo || item.address || "-",
+            layanan: item.layanan || item.service || "Jasa Setrika",
+            qty: item.qty || item.jumlah || "-",
+            total: Number(item.total || item.estimasi || 0),
+            catatan: item.catatan || item.notes || "-",
+            status: item.status || "MENUNGGU_VERIFIKASI",
+            createdAt: item.createdAt || new Date().toISOString()
+          });
+        }
+      } catch (_) {}
+    }
+    return merged;
+  }
+
+  function saveAllOrders(orders) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+  }
+
+  function upsertOrder(order) {
+    const list = loadAllOrders();
+    const norm = {
+      id: order.id || ("ORD-" + Date.now().toString().slice(-6)),
+      nama: order.nama || "Pelanggan",
+      noHp: normalizePhone(order.noHp),
+      zona: order.zona || "Pilot Zona 1",
+      alamat: order.alamat || "-",
+      layanan: order.layanan || "Jasa Setrika",
+      qty: order.qty || "-",
+      total: Number(order.total || 0),
+      catatan: order.catatan || "-",
+      status: order.status || "MENUNGGU_VERIFIKASI",
+      createdAt: order.createdAt || new Date().toISOString()
+    };
+    const idx = list.findIndex((x) => x.id === norm.id);
+    if (idx >= 0) list[idx] = { ...list[idx], ...norm };
+    else list.unshift(norm);
+    saveAllOrders(list);
+    return norm;
+  }
+
+  function buildCustomerWaText(order) {
+    return [
+      `Halo ${order.nama},`,
+      `Pesanan Facility Service ASAS Group Global (Pilot Zona 1) Anda telah *TERVERIFIKASI* oleh Super Admin (${ADMIN_NAME}).`,
+      ``,
+      `ID Order: *${order.id}*`,
+      `Layanan: ${order.layanan} (${order.qty})`,
+      `Area: ${order.zona} - ${order.alamat}`,
+      `Estimasi: Rp ${Number(order.total || 0).toLocaleString("id-ID")}`,
+      `Status: *${order.status || "TERVERIFIKASI"}*`,
+      ``,
+      `Tim operasional kami akan segera berkoordinasi untuk jadwal penjemputan/pengantaran.`
+    ].join("\n");
+  }
+
+  function buildAdminWaText(order) {
+    return [
+      `Halo Admin ASAS Group Global (${ADMIN_NAME}),`,
+      `Ada pesanan baru berstatus *MENUNGGU_VERIFIKASI*:`,
+      ``,
+      `ID Order: *${order.id}*`,
+      `Nama: ${order.nama}`,
+      `No WA: ${order.noHp || "-"}`,
+      `Layanan: ${order.layanan} (${order.qty})`,
+      `Zona/Alamat: ${order.zona} - ${order.alamat}`,
+      `Estimasi: Rp ${Number(order.total || 0).toLocaleString("id-ID")}`,
+      `Catatan: ${order.catatan || "-"}`
+    ].join("\n");
+  }
+
+  window.ASAS_HOLISTIC = {
+    ADMIN_WA,
+    ADMIN_NAME,
+    STORAGE_KEY,
+    normalizePhone,
+    loadAllOrders,
+    saveAllOrders,
+    upsertOrder,
+    buildCustomerWaText,
+    buildAdminWaText
+  };
+
+  // Tangkap submit form pemesanan jika ada di halaman pelanggan
+  document.addEventListener("submit", function (e) {
+    const form = e.target;
+    if (!form || form.id === "loginForm") return;
+    if (window.location.pathname.includes("super-admin")) return;
+
+    const getVal = (selectors) => {
+      for (const s of selectors) {
+        const el = form.querySelector(s) || document.querySelector(s);
+        if (el && String(el.value || "").trim()) return String(el.value).trim();
+      }
+      return "";
+    };
+
+    const nama = getVal(["#nama", "#customerName", 'input[name*="nama" i]', 'input[placeholder*="nama" i]']);
+    const noHp = getVal(["#noHp", "#phone", "#wa", 'input[type="tel"]', 'input[name*="hp" i]', 'input[name*="wa" i]']);
+    if (!nama && !noHp) return;
+
+    const zona = getVal(["#zona", "#area", 'select[name*="zona" i]', 'select[name*="area" i]']) || "Pilot Zona 1";
+    const alamat = getVal(["#alamat", "#lokasiInfo", "#address", 'textarea[name*="alamat" i]', 'input[name*="alamat" i]']) || "-";
+    const layanan = getVal(["#layanan", "#service", 'select[name*="layanan" i]', 'select']) || "Jasa Setrika";
+    const qty = getVal(["#jumlah", "#qty", 'input[type="number"]']) || "1";
+    const catatan = getVal(["#catatan", "#notes", 'textarea[name*="catatan" i]']) || "-";
+
+    const saved = upsertOrder({
+      nama: nama || "Pelanggan",
+      noHp,
+      zona,
+      alamat,
+      layanan,
+      qty,
+      catatan,
+      status: "MENUNGGU_VERIFIKASI"
+    });
+
+    const banner = document.getElementById("asas-order-status-banner") || (() => {
+      const div = document.createElement("div");
+      div.id = "asas-order-status-banner";
+      div.style.cssText = "margin:14px 0;padding:12px 14px;border-radius:12px;background:#ecfdf5;border:1px solid #10b981;color:#065f46;font-size:13px;line-height:1.5;";
+      form.parentElement.insertBefore(div, form.nextSibling);
+      return div;
+    })();
+
+    const adminLink = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(buildAdminWaText(saved))}`;
+    banner.innerHTML = `
+      <strong>Order Tercatat: ${saved.id}</strong> — Status: <strong>${saved.status}</strong><br/>
+      Menunggu verifikasi Super Admin (<strong>${ADMIN_NAME}</strong>).<br/>
+      <a href="${adminLink}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:6px 12px;border-radius:8px;background:#059669;color:#fff;text-decoration:none;font-weight:700;font-size:12px;">Kirim / Konfirmasi ke WA Admin (${ADMIN_WA})</a>
+    `;
+  }, true);
+
+  // Jika halaman adalah super-admin.html, aktifkan panel verifikasi & balasan WA pelanggan
+  if (window.location.pathname.includes("super-admin")) {
+    window.addEventListener("DOMContentLoaded", function () {
+      const container = document.querySelector(".wrap, .container, main, body");
+      if (!container || document.getElementById("asas-super-verification-panel")) return;
+
+      const panel = document.createElement("section");
+      panel.id = "asas-super-verification-panel";
+      panel.style.cssText = "max-width:860px;margin:16px auto;padding:16px;border-radius:16px;background:#ffffff;border:1px solid #cbd5e1;box-shadow:0 4px 16px rgba(15,23,42,0.06);font-family:system-ui,-apple-system,sans-serif;";
+      panel.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <div>
+            <span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:11px;font-weight:700;">VERIFIKASI & BALASAN PELANGGAN</span>
+            <h2 style="margin:6px 0 2px;font-size:18px;color:#0f172a;">Antrean Order — ${ADMIN_NAME}</h2>
+            <p style="margin:0;font-size:12px;color:#475569;">Pantau status <strong>MENUNGGU_VERIFIKASI</strong> dan kirim balasan verifikasi langsung ke WhatsApp pelanggan.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="asas-pending-badge" style="padding:6px 10px;border-radius:10px;background:#0f172a;color:#fff;font-size:12px;font-weight:700;">Menunggu: 0</span>
+            <button type="button" id="asas-refresh-orders" style="padding:7px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:700;cursor:pointer;">Refresh</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <thead>
+              <tr style="background:#f1f5f9;color:#0f172a;text-align:left;">
+                <th style="padding:8px;border-bottom:1px solid #e2e8f0;">ID & Waktu</th>
+                <th style="padding:8px;border-bottom:1px solid #e2e8f0;">Pelanggan & WA</th>
+                <th style="padding:8px;border-bottom:1px solid #e2e8f0;">Layanan & Area</th>
+                <th style="padding:8px;border-bottom:1px solid #e2e8f0;">Status</th>
+                <th style="padding:8px;border-bottom:1px solid #e2e8f0;">Aksi Balasan</th>
+              </tr>
+            </thead>
+            <tbody id="asas-verification-tbody"></tbody>
+          </table>
+        </div>
+      `;
+
+      const footer = container.querySelector("footer");
+      if (footer) container.insertBefore(panel, footer);
+      else container.appendChild(panel);
+
+      let prevPending = -1;
+
+      function renderQueue() {
+        const orders = loadAllOrders();
+        const pendingCount = orders.filter((o) => (o.status || "MENUNGGU_VERIFIKASI") === "MENUNGGU_VERIFIKASI").length;
+        const badge = document.getElementById("asas-pending-badge");
+        const tbody = document.getElementById("asas-verification-tbody");
+        if (badge) badge.textContent = `Menunggu: ${pendingCount}`;
+
+        if (prevPending !== -1 && pendingCount > prevPending) {
+          badge.style.background = "#dc2626";
+        } else {
+          badge.style.background = "#0f172a";
+        }
+        prevPending = pendingCount;
+
+        if (!tbody) return;
+        if (!orders.length) {
+          tbody.innerHTML = `<tr><td colspan="5" style="padding:12px;color:#64748b;text-align:center;">Belum ada pesanan di penyimpanan lokal (<code>serviceOrders</code>).</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = orders.map((o) => {
+          const isPending = (o.status || "MENUNGGU_VERIFIKASI") === "MENUNGGU_VERIFIKASI";
+          const statusStyle = isPending
+            ? "background:#fef3c7;color:#92400e;"
+            : "background:#d1fae5;color:#065f46;";
+          const waHref = o.noHp
+            ? `https://wa.me/${o.noHp}?text=${encodeURIComponent(buildCustomerWaText({ ...o, status: "TERVERIFIKASI" }))}`
+            : "#";
+
+          return `
+            <tr data-order-id="${o.id}">
+              <td style="padding:8px;border-bottom:1px solid #e2e8f0;vertical-align:top;">
+                <strong>${o.id}</strong><br/>
+                <span style="color:#64748b;font-size:11px;">${String(o.createdAt || "").slice(0, 16).replace("T", " ")}</span>
+              </td>
+              <td style="padding:8px;border-bottom:1px solid #e2e8f0;vertical-align:top;">
+                <strong>${o.nama}</strong><br/>
+                <span style="color:#334155;">${o.noHp || "No HP kosong"}</span>
+              </td>
+              <td style="padding:8px;border-bottom:1px solid #e2e8f0;vertical-align:top;">
+                ${o.layanan} (${o.qty})<br/>
+                <span style="color:#64748b;font-size:11px;">${o.zona} — ${o.alamat}</span>
+              </td>
+              <td style="padding:8px;border-bottom:1px solid #e2e8f0;vertical-align:top;">
+                <span style="display:inline-block;padding:3px 8px;border-radius:999px;font-weight:700;font-size:11px;${statusStyle}">${o.status || "MENUNGGU_VERIFIKASI"}</span>
+              </td>
+              <td style="padding:8px;border-bottom:1px solid #e2e8f0;vertical-align:top;">
+                <button type="button" class="asas-btn-verify" data-id="${o.id}" style="padding:5px 9px;border-radius:7px;border:none;background:#059669;color:#fff;font-weight:700;font-size:11px;cursor:pointer;margin-bottom:4px;">Verifikasi & Balas WA</button><br/>
+                ${o.noHp ? `<a href="${waHref}" target="_blank" rel="noopener" style="font-size:11px;color:#047857;font-weight:600;text-decoration:underline;">Buka WA Pelanggan</a>` : `<span style="font-size:11px;color:#94a3b8;">WA tidak tersedia</span>`}
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll(".asas-btn-verify").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const oid = this.getAttribute("data-id");
+            const current = loadAllOrders();
+            const target = current.find((x) => x.id === oid);
+            if (!target) return;
+            target.status = "TERVERIFIKASI";
+            saveAllOrders(current);
+            renderQueue();
+            if (target.noHp) {
+              const url = `https://wa.me/${target.noHp}?text=${encodeURIComponent(buildCustomerWaText(target))}`;
+              window.open(url, "_blank", "noopener");
+            } else {
+              alert(`Order ${target.id} ditandai TERVERIFIKASI, namun nomor WA pelanggan belum terisi.`);
+            }
+          });
+        });
+      }
+
+      document.getElementById("asas-refresh-orders").addEventListener("click", renderQueue);
+      window.addEventListener("storage", renderQueue);
+      window.addEventListener("focus", renderQueue);
+      setInterval(renderQueue, 5000);
+      renderQueue();
     });
   }
+})();
 </script>
-<!-- AI_SMART_DISPATCH_END -->
-
-<script src="auto-jawab-ai.js"></script>
 </body>
 </html>
