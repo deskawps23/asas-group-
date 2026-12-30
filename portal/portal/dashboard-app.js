@@ -552,9 +552,7 @@ onAuthStateChanged(
       );
 
 
-      alert(
-        "Profil belum dapat dimuat dari database."
-      );
+      console.warn("Profil belum dapat dimuat dari database.");
     }
   }
 );
