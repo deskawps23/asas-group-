@@ -256,6 +256,9 @@ function startGlobalSuperAdminStreams(user) {
 onAuthStateChanged(auth, async (user) => {
   clearSubs();
   if (!user || user.isAnonymous) {
+    window.asasCurrentRole = "GUEST";
+    try { sessionStorage.removeItem("asas_role"); } catch (_) {}
+    window.dispatchEvent(new Event("asas:role-ready"));
     if (dashboard) dashboard.style.display = "none";
     if (loginBox) loginBox.style.display = "block";
     return;
@@ -267,10 +270,16 @@ onAuthStateChanged(auth, async (user) => {
     const tokenResult = await getIdTokenResult(user, true);
     const hasAdminClaim = tokenResult.claims.admin === true;
     if (data && data.active === true && data.role === "SUPER_ADMIN" && hasAdminClaim) {
+      window.asasCurrentRole = "SUPER_ADMIN";
+      try { sessionStorage.setItem("asas_role", "SUPER_ADMIN"); } catch (_) {}
+      window.dispatchEvent(new Event("asas:role-ready"));
       if (loginBox) loginBox.style.display = "none";
       if (dashboard) dashboard.style.display = "block";
       startGlobalSuperAdminStreams(user);
     } else {
+      window.asasCurrentRole = data?.role || "USER";
+      try { sessionStorage.setItem("asas_role", window.asasCurrentRole); } catch (_) {}
+      window.dispatchEvent(new Event("asas:role-ready"));
       if (dashboard) dashboard.style.display = "none";
       if (loginBox) loginBox.style.display = "block";
       if (loginErr) loginErr.textContent = "Akun ini bukan SUPER_ADMIN aktif di ASAS Global World.";
